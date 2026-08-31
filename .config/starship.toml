@@ -1,0 +1,131 @@
+scan_timeout = 10
+
+format = """
+$directory\
+$git_branch\
+$git_status\
+$aws\
+$nodejs\
+$rust\
+$python\
+$kotlin\
+$gradle\
+$golang\
+$lua\
+$erlang\
+$elixir\
+$php\
+$c\
+$nim\
+\n$shell"""
+
+[shell]
+cmd_indicator = ''
+powershell_indicator = '❯'
+bash_indicator = '[\$](bold blue)'
+zsh_indicator = '->'
+fish_indicator = '󰈺 '
+unknown_indicator = '(unknown)>'
+style = 'cyan bold'
+disabled = false
+
+[directory]
+style = "fg:#86aff5"
+format = "[$path]($style)"
+truncation_length = 3
+truncation_symbol = ""
+
+[directory.substitutions]
+"Documents" = "󰈙 "
+"Downloads" = " "
+"Music" = " "
+"Pictures" = " "
+
+[git_branch]
+symbol = ""
+style = "fg:#b0eddd"
+format = '[ on ](fg:#747474)[$symbol $branch]($style) '
+
+[git_status]
+style = "fg:#a0a9cb"
+format = '[[$all_status$ahead_behind](fg:#55dd55)]($style)'
+
+[aws]
+format = 'on [$symbol($profile )(\($region\) )]($style)'
+style = "bold blue"
+
+[aws.region_aliases]
+ap-northeast-1 = "jp"
+
+[docker_context]
+format = "via [🐋 $context](blue bold)"
+
+[nodejs]
+symbol = "󰎙"
+style = "fg:#769ff0"
+format = '[ $symbol ($version) ]($style)'
+
+[c]
+symbol = ""
+style = "fg:#769ff0"
+format = '[ $symbol ($version) ]($style)'
+
+[rust]
+symbol = "󱘗"
+style = "fg:#769ff0"
+format = '[ $symbol ($version) ]($style)'
+
+[python]
+symbol = ""
+style = "fg:#769ff0"
+format = '[ $symbol $virtualenv ($version) ]($style)'
+
+[kotlin]
+symbol = ""
+style = "fg:#769ff0"
+format = '[ $symbol ($version) ]($style)'
+
+[gradle]
+symbol = ""
+style = "fg:#769ff0"
+format = '[ $symbol ($version) ]($style)'
+
+[golang]
+symbol = ""
+style = "fg:#769ff0"
+format = '[ $symbol ($version) ]($style)'
+
+[php]
+symbol = ""
+style = "fg:#769ff0"
+format = '[ $symbol ($version) ]($style)'
+
+[erlang]
+symbol = ""
+style = "fg:#769ff0"
+format = '[ $symbol ($version) ]($style)'
+
+[elixir]
+symbol = ""
+style = "fg:#769ff0"
+format = '[ $symbol ($version) ]($style)'
+
+[lua]
+symbol = ""
+style = "fg:#769ff0"
+format = '[ $symbol ($version) ]($style)'
+
+[nim]
+symbol = ""
+style = "fg:#769ff0"
+format = '[ $symbol ($version) ]($style)'
+
+[time]
+disabled = true
+time_format = "%R" # Hour:Minute Format
+style = "bg:#1d2230"
+format = '[[ $time ](fg:#a0a9cb bg:#1d2230)]($style)'
+
+[cmd_duration]
+format = "[$duration]($style) "
+style = "yellow"
